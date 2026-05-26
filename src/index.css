@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0E0F1F;
+  --color-bg-2: #161728;
+  --color-bg-3: #1E1F33;
+  --color-line: #292A40;
+  --color-line-soft: #1F2035;
+  --color-fg: #F2EBDA;
+  --color-fg-soft: #C9C2B0;
+  --color-fg-muted: #807A6C;
+  --color-fg-dim: #5C5749;
+  --color-sunrise: #E8B86A;
+  --color-sunrise-soft: #6E5634;
+  --color-moon: #A9A6E8;
+  --color-moon-soft: #4A4775;
+  --color-good: #8FB996;
+  --color-bad: #D87A6B;
+  --color-warn: #E8B86A;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: "Geist", system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+::selection { background: var(--color-moon); color: var(--color-bg); }
+button { font-family: inherit; cursor: pointer; }
+
+/* Starfield */
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 8%, rgba(242,235,218,0.18) 50%, transparent 50%),
+    radial-gradient(1px 1px at 78% 32%, rgba(242,235,218,0.12) 50%, transparent 50%),
+    radial-gradient(1px 1px at 33% 64%, rgba(242,235,218,0.10) 50%, transparent 50%),
+    radial-gradient(1px 1px at 88% 82%, rgba(242,235,218,0.14) 50%, transparent 50%),
+    radial-gradient(1px 1px at 55% 18%, rgba(242,235,218,0.08) 50%, transparent 50%),
+    radial-gradient(1px 1px at 22% 92%, rgba(242,235,218,0.10) 50%, transparent 50%);
+  pointer-events: none; z-index: 0;
+}
+#root { position: relative; z-index: 1; }
+
+/* Typography */
+.serif { font-family: "Instrument Serif", "Times New Roman", serif; font-weight: 400; letter-spacing: -0.01em; }
+.serif-i { font-family: "Instrument Serif", "Times New Roman", serif; font-style: italic; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.upper { text-transform: uppercase; letter-spacing: 0.14em; font-size: 11px; font-weight: 500; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; border: 1px solid transparent; font-size: 14px; font-weight: 500; transition: all 200ms ease; background: transparent; color: var(--color-fg); }
+.btn-primary { background: var(--color-fg); color: var(--color-bg); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 32px -8px rgba(242,235,218,0.35); }
+.btn-ghost { border-color: var(--color-line); color: var(--color-fg); }
+.btn-ghost:hover { border-color: var(--color-fg-muted); background: var(--color-bg-2); }
+
+/* Cards */
+.card { background: var(--color-bg-2); border: 1px solid var(--color-line-soft); border-radius: 16px; padding: 28px; }
+.card-flat { background: transparent; border: 1px solid var(--color-line); border-radius: 16px; padding: 28px; }
+
+/* Pill */
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.04em; }
+
+/* Slots */
+.slot { font-family: "JetBrains Mono", monospace; font-size: 11px; padding: 6px 8px; border-radius: 6px; color: var(--color-fg-muted); border: 1px solid transparent; cursor: pointer; transition: all 120ms ease; text-align: center; background: transparent; }
+.slot:hover { color: var(--color-fg); background: var(--color-bg-3); }
+.slot.selected { background: var(--color-fg); color: var(--color-bg); }
+.slot.selected.sunrise { background: var(--color-sunrise); color: var(--color-bg); }
+.slot.selected.moon { background: var(--color-moon); color: var(--color-bg); }
+
+/* Faces */
+.face { width: 56px; height: 56px; border-radius: 14px; border: 1px solid var(--color-line); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; cursor: pointer; transition: all 150ms ease; background: var(--color-bg-2); }
+.face:hover { border-color: var(--color-fg-muted); transform: translateY(-1px); }
+.face.selected { border-color: var(--color-fg); background: var(--color-bg-3); }
+.face svg { width: 28px; height: 28px; }
+
+/* Time input */
+.time-input-big {
+  background: transparent; border: none; border-bottom: 1px solid var(--color-line);
+  color: var(--color-fg); font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 28px; letter-spacing: 0.04em; width: 100%; padding: 4px 0; outline: none;
+  transition: border-color 200ms ease;
+}
+.time-input-big:focus { border-color: var(--color-moon); }
+.time-input-big::-webkit-calendar-picker-indicator { filter: invert(0.7); opacity: 0.5; cursor: pointer; }
+
+/* Metric tile */
+.metric { padding: 24px; border-radius: 16px; border: 1px solid var(--color-line-soft); background: var(--color-bg-2); position: relative; overflow: hidden; }
+
+/* Progress bar */
+.pbar { height: 6px; border-radius: 999px; background: var(--color-bg-3); overflow: hidden; }
+.pbar-fill { height: 100%; border-radius: 999px; transition: width 700ms ease; }
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); background: rgba(14,15,31,0.6); border-bottom: 1px solid var(--color-line-soft); }
+
+/* Recommendation row */
+.rec { display: grid; grid-template-columns: 24px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--color-line-soft); align-items: start; }
+.rec:last-child { border-bottom: 0; }
+
+/* Chart axes */
+.chart-grid line { stroke: var(--color-line-soft); stroke-dasharray: 2 4; }
+.chart-axis text { font-family: "JetBrains Mono", monospace; font-size: 10px; fill: var(--color-fg-muted); letter-spacing: 0.06em; }
+
+/* Animations */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes rotateSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+.animate-fade-in-1 { animation: fadeIn 0.5s ease-out 0.1s forwards; opacity: 0; }
+.animate-fade-in-2 { animation: fadeIn 0.5s ease-out 0.2s forwards; opacity: 0; }
+.animate-fade-in-3 { animation: fadeIn 0.5s ease-out 0.3s forwards; opacity: 0; }
+.animate-fade-in-4 { animation: fadeIn 0.5s ease-out 0.4s forwards; opacity: 0; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 3px; }
